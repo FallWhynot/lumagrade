@@ -1,0 +1,314 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --studio-bg: #ECEEF2;
+    --studio-topbar: #F4F5F7;
+    --studio-surface: #FFFFFF;
+    --studio-subtle: #F8F9FB;
+    --studio-pill: #EFEFF3;
+    --studio-border: #ECEEF2;
+    --studio-border-strong: #D5D9E2;
+    --studio-ink: #1E2128;
+    --studio-muted: #5A6070;
+    --studio-faint: #646B7A;
+    --dial-face-top: #FFFFFF;
+    --dial-face-bottom: #F1F2F6;
+    --dial-shadow:
+      0 16px 32px rgba(242, 107, 39, 0.24),
+      0 6px 16px rgba(15, 23, 42, 0.08),
+      inset 0 2px 3px rgba(255, 255, 255, 0.95);
+    --thumb-top: #FFFFFF;
+    --thumb-bottom: #ECEEF2;
+    --track-rest: #E2E5EC;
+    --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  html[data-theme='dark'] {
+    color-scheme: dark;
+    --studio-bg: #0B0D11;
+    --studio-topbar: #11141B;
+    --studio-surface: #161A22;
+    --studio-subtle: #11141B;
+    --studio-pill: #222834;
+    --studio-border: #242A36;
+    --studio-border-strong: #3B4456;
+    --studio-ink: #F2F4F8;
+    --studio-muted: #A2ACBE;
+    --studio-faint: #94A0B4;
+    --dial-face-top: #232936;
+    --dial-face-bottom: #181C26;
+    --dial-shadow:
+      0 16px 32px rgba(242, 107, 39, 0.26),
+      0 8px 20px rgba(0, 0, 0, 0.45),
+      inset 0 1px 2px rgba(255, 255, 255, 0.12);
+    --thumb-top: #F8FAFC;
+    --thumb-bottom: #CBD5E1;
+    --track-rest: #2B3344;
+  }
+
+  /* antislop-pixel hygiene: never set fixed width/height or overflow:hidden on html/body */
+  html,
+  body {
+    background-color: var(--studio-surface);
+    color: var(--studio-ink);
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+
+  a[href],
+  button:not(:disabled):not([aria-disabled='true']),
+  summary,
+  select:not(:disabled),
+  input[type='range']:not(:disabled),
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled),
+  label[for],
+  [role='button']:not([aria-disabled='true']),
+  [role='tab']:not(:disabled),
+  [role='slider']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  select:disabled,
+  input:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  :focus-visible {
+    outline: 2px solid #F26B27;
+    outline-offset: 2px;
+  }
+}
+
+.studio-btn {
+  transition:
+    background-color 140ms var(--ease-ui),
+    border-color 140ms var(--ease-ui),
+    color 140ms var(--ease-ui),
+    box-shadow 140ms var(--ease-ui),
+    transform 110ms var(--ease-ui);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .studio-btn:not(:disabled):not([aria-disabled='true']):hover {
+    transform: translateY(-1px);
+  }
+}
+
+.studio-btn:not(:disabled):not([aria-disabled='true']):active {
+  transform: translateY(0.5px) scale(0.985);
+}
+
+.studio-scroll {
+  --scrollbar-thumb: var(--studio-border-strong);
+  --scrollbar-track: transparent;
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+@supports not (scrollbar-color: auto) {
+  .studio-scroll::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .studio-scroll::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 999px;
+  }
+}
+
+/* Native <dialog> modal scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background-color: rgba(15, 23, 42, 0.42);
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Viewport-aware anchored Popover panel */
+[popover].anchored-export-panel {
+  border: 1px solid var(--studio-border-strong);
+  background-color: var(--studio-surface);
+  color: var(--studio-ink);
+  padding: 0;
+  border-radius: 1rem;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16);
+}
+
+[popover].anchored-export-panel:is(:popover-open, .\:popover-open) {
+  display: block;
+  animation: popover-fade-in 140ms var(--ease-ui) both;
+}
+
+@supports not selector(:popover-open) {
+  [popover].anchored-export-panel:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+@supports (position-area: block-end) {
+  [popover].anchored-export-panel {
+    inset: auto;
+    margin: 0.5rem 0 0 0;
+    position-area: block-end span-inline-start;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+    transform-origin: top right;
+  }
+}
+
+@supports not (position-area: block-end) {
+  [popover].anchored-export-panel {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+  }
+}
+
+@keyframes popover-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+  }
+}
+
+/* Reference Tactile Capsule-Thumb Range Slider (Distortion / Scaling / Smoothness / Zoom look) */
+input[type='range'].tactile-slider,
+input[type='range'].studio-slider {
+  --slider-track-size: 2px;
+  --slider-thumb-w: 2.125rem;
+  --slider-thumb-h: 0.8125rem;
+  --slider-fill-color: #F26B27;
+  --slider-track-color: var(--track-rest);
+
+  --attr-min: attr(min type(<number>), 0);
+  --attr-max: attr(max type(<number>), 100);
+  --control-value: attr(value type(<number>), 50);
+  --slider-progress: calc(
+    progress(var(--control-value), var(--attr-min), var(--attr-max)) * 100%
+  );
+
+  appearance: none;
+  inline-size: 100%;
+  block-size: 2.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+input[type='range'][data-accent='sky'] {
+  --slider-fill-color: #38BDF8;
+}
+
+input[type='range'][data-accent='indigo'] {
+  --slider-fill-color: #6366F1;
+}
+
+input[type='range'][data-accent='teal'],
+input[type='range'][data-tone='teal'] {
+  --slider-fill-color: #14B8A6;
+}
+
+@supports not (opacity: progress(1, 0, 100)) {
+  input[type='range'].tactile-slider,
+  input[type='range'].studio-slider {
+    --slider-progress: calc(
+      (var(--control-value) - var(--attr-min)) /
+      (var(--attr-max) - var(--attr-min)) * 100%
+    );
+  }
+}
+
+/* WebKit Capsule-Thumb Track */
+input[type='range'].tactile-slider::-webkit-slider-runnable-track,
+input[type='range'].studio-slider::-webkit-slider-runnable-track {
+  block-size: var(--slider-track-size);
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    var(--slider-fill-color) 0%,
+    var(--slider-fill-color) var(--slider-progress),
+    var(--slider-track-color) var(--slider-progress),
+    var(--slider-track-color) 100%
+  );
+}
+
+input[type='range'].tactile-slider::-webkit-slider-thumb,
+input[type='range'].studio-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  inline-size: var(--slider-thumb-w);
+  block-size: var(--slider-thumb-h);
+  margin-block-start: calc((var(--slider-track-size) - var(--slider-thumb-h)) / 2);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(180deg, var(--thumb-top) 0%, var(--thumb-bottom) 100%);
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.18),
+    0 0 0 1px rgba(15, 23, 42, 0.06);
+  transition: transform 120ms var(--ease-ui), box-shadow 120ms var(--ease-ui);
+}
+
+input[type='range'].tactile-slider:hover::-webkit-slider-thumb,
+input[type='range'].studio-slider:hover::-webkit-slider-thumb {
+  transform: scale(1.06);
+  box-shadow:
+    0 3px 8px rgba(15, 23, 42, 0.24),
+    0 0 0 1px rgba(242, 107, 39, 0.35);
+}
+
+/* Separate Firefox Capsule-Thumb Rules */
+input[type='range'].tactile-slider::-moz-range-track,
+input[type='range'].studio-slider::-moz-range-track {
+  block-size: var(--slider-track-size);
+  border-radius: 999px;
+  background: var(--slider-track-color);
+}
+
+input[type='range'].tactile-slider::-moz-range-progress,
+input[type='range'].studio-slider::-moz-range-progress {
+  block-size: var(--slider-track-size);
+  border-radius: 999px;
+  background: var(--slider-fill-color);
+}
+
+input[type='range'].tactile-slider::-moz-range-thumb,
+input[type='range'].studio-slider::-moz-range-thumb {
+  inline-size: var(--slider-thumb-w);
+  block-size: var(--slider-thumb-h);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: linear-gradient(180deg, var(--thumb-top) 0%, var(--thumb-bottom) 100%);
+  box-shadow:
+    0 2px 6px rgba(15, 23, 42, 0.18),
+    0 0 0 1px rgba(15, 23, 42, 0.06);
+}
+
+/* Sculpted 3D Rotary Knob Surface */
+.rotary-knob-disc {
+  background: linear-gradient(180deg, var(--dial-face-top) 0%, var(--dial-face-bottom) 100%);
+  box-shadow: var(--dial-shadow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

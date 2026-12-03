@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Ikon Aplikasi LumaGrade Studio">
+  <rect width="512" height="512" rx="96" fill="#14171D" />
+  <rect x="24" y="24" width="464" height="464" rx="76" fill="#0E1013" stroke="#242934" stroke-width="8" />
+  <circle cx="256" cy="256" r="154" fill="none" stroke="#6E7B91" stroke-width="12" />
+  <path d="M256 102 A154 154 0 0 1 398 196 L282 256 Z" fill="#E8A838" />
+  <path d="M398 196 A154 154 0 0 1 338 386 L256 282 Z" fill="#F6C86E" fill-opacity="0.9" />
+  <path d="M114 316 A154 154 0 0 1 174 126 L256 230 Z" fill="#38B2AC" />
+  <path d="M338 386 A154 154 0 0 1 114 316 L230 256 Z" fill="#7CE0DA" fill-opacity="0.85" />
+  <polygon points="256,190 314,256 256,322 198,256" fill="#14171D" stroke="#F1F3F7" stroke-width="10" />
+</svg>
